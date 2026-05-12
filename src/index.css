@@ -1,0 +1,24 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+:root {
+  --font-sans: 'Inter', system-ui, sans-serif;
+  --glass-border: rgba(255, 255, 255, 0.12);
+  --glass-surface: rgba(255, 255, 255, 0.05);
+  --today-glow-color: rgba(251, 146, 60, 0.45);
+}
+
+body {
+  margin: 0;
+  min-height: 100vh;
+  font-family: var(--font-sans);
+  background: radial-gradient(120% 100% at 20% 0%, #1e293b 0%, #0f172a 45%, #020617 100%);
+}
+
+#root {
+  min-height: 100vh;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
