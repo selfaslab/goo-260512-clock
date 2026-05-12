@@ -2,6 +2,9 @@
 
 **480×240** 고정 크기의 글래스모피즘(Glassmorphism) UI로, **컴퓨터(OS)에 설정된 로컬 시각·타임존**을 그대로 반영한 아날로그 시계와 미니 캘린더를 한 화면에 보여 주는 웹 MVP입니다. 한국 시간으로 고정하지 않습니다.
 
+<img width="778" height="394" alt="clock" src="https://github.com/user-attachments/assets/5e5e6566-f311-4c96-812b-2e6625ab6c5e" />
+
+
 ## 특징
 
 - **시간**: `Date`의 로컬 시·분·초·밀리초(`getHours()` 등)를 사용해 **시스템 시계와 동일**하게 표시합니다.
