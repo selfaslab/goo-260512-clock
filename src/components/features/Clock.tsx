@@ -1,15 +1,19 @@
-import { useSeoulClockAnimation } from '../../hooks/useSeoulClockAnimation'
+import { useLocalClockAnimation } from '../../hooks/useLocalClockAnimation'
 
 const TICK_COUNT = 12
 const CX = 100
 const CY = 100
 
-type ClockProps = {
-  offsetMs: number
+function tipFromAngleDeg(angleDeg: number, length: number): { x2: number; y2: number } {
+  const rad = (angleDeg * Math.PI) / 180
+  return {
+    x2: length * Math.cos(rad),
+    y2: length * Math.sin(rad),
+  }
 }
 
-export function Clock({ offsetMs }: ClockProps) {
-  const { hourDeg, minuteDeg, secondDeg } = useSeoulClockAnimation(offsetMs)
+export function Clock() {
+  const { hourDeg, minuteDeg, secondDeg } = useLocalClockAnimation()
 
   const ticks = Array.from({ length: TICK_COUNT }, (_, i) => {
     const angleDeg = (i / TICK_COUNT) * 360 - 90
@@ -34,8 +38,12 @@ export function Clock({ offsetMs }: ClockProps) {
     )
   })
 
+  const hourTip = tipFromAngleDeg(hourDeg, 48)
+  const minuteTip = tipFromAngleDeg(minuteDeg, 68)
+  const secondTip = tipFromAngleDeg(secondDeg, 76)
+
   return (
-    <div className="flex items-center justify-center" aria-label="서울 기준 아날로그 시계">
+    <div className="flex items-center justify-center" aria-label="컴퓨터 로컬 시각 기준 아날로그 시계">
       <svg width={200} height={200} viewBox="0 0 200 200" className="drop-shadow-sm">
         <defs>
           <filter id="handShadow" x="-20%" y="-20%" width="140%" height="140%">
@@ -45,16 +53,34 @@ export function Clock({ offsetMs }: ClockProps) {
         <circle cx={CX} cy={CY} r={92} fill="rgba(255,255,255,0.03)" stroke="rgba(255,255,255,0.08)" strokeWidth={1} />
         {ticks}
         <g transform={`translate(${CX} ${CY})`} filter="url(#handShadow)">
-          <g transform={`rotate(${hourDeg})`}>
-            <rect x={-3} y={-8} width={6} height={52} rx={1.5} fill="rgba(255,255,255,0.92)" />
-          </g>
-          <g transform={`rotate(${minuteDeg})`}>
-            <rect x={-2} y={-10} width={4} height={72} rx={1} fill="rgba(255,255,255,0.95)" />
-          </g>
-          <g transform={`rotate(${secondDeg})`}>
-            <rect x={-0.75} y={-12} width={1.5} height={78} rx={0.75} fill="#fb923c" />
-            <circle cx={0} cy={64} r={3} fill="#fb923c" />
-          </g>
+          <line
+            x1={0}
+            y1={0}
+            x2={hourTip.x2}
+            y2={hourTip.y2}
+            stroke="rgba(255,255,255,0.92)"
+            strokeWidth={5}
+            strokeLinecap="round"
+          />
+          <line
+            x1={0}
+            y1={0}
+            x2={minuteTip.x2}
+            y2={minuteTip.y2}
+            stroke="rgba(255,255,255,0.95)"
+            strokeWidth={3.5}
+            strokeLinecap="round"
+          />
+          <line
+            x1={0}
+            y1={0}
+            x2={secondTip.x2}
+            y2={secondTip.y2}
+            stroke="#fb923c"
+            strokeWidth={1.5}
+            strokeLinecap="round"
+          />
+          <circle cx={secondTip.x2} cy={secondTip.y2} r={3} fill="#fb923c" />
         </g>
         <circle cx={CX} cy={CY} r={3.5} fill="rgba(255,255,255,0.9)" stroke="rgba(0,0,0,0.15)" strokeWidth={0.5} />
       </svg>

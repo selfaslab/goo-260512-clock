@@ -1,11 +1,8 @@
 import { Clock } from './components/features/Clock'
 import { Calendar } from './components/features/Calendar'
 import { SystemClockSettingsButton } from './components/SystemClockSettingsButton'
-import { useNetworkTimeOffset } from './hooks/useNetworkTimeOffset'
 
 export default function App() {
-  const { offsetMs } = useNetworkTimeOffset()
-
   return (
     <div
       className="relative flex h-[240px] w-[480px] overflow-hidden rounded-2xl border border-white/10 bg-white/[0.03] shadow-[0_25px_80px_-20px_rgba(0,0,0,0.65)] backdrop-blur-md"
@@ -22,10 +19,10 @@ export default function App() {
       <div className="relative z-10 flex h-full w-full">
         <section className="relative flex h-full w-[240px] shrink-0 items-center justify-center border-r border-white/10 bg-white/[0.02] backdrop-blur-md">
           <SystemClockSettingsButton />
-          <Clock offsetMs={offsetMs} />
+          <Clock />
         </section>
         <section className="flex h-full w-[240px] shrink-0 flex-col justify-center px-4 py-3 backdrop-blur-md">
-          <Calendar offsetMs={offsetMs} />
+          <Calendar />
         </section>
       </div>
     </div>

@@ -1,29 +1,17 @@
 import { useEffect, useMemo, useState } from 'react'
-import { buildSeoulMonthGrid } from '../../services/seoulDateTime'
+import { buildLocalMonthGrid } from '../../services/localDateTime'
 
 const WEEK_HEADERS = ['S', 'M', 'T', 'W', 'T', 'F', 'S'] as const
 
-type CalendarProps = {
-  offsetMs: number
-}
-
-function syncedNow(offsetMs: number): Date {
-  return new Date(Date.now() + offsetMs)
-}
-
-export function Calendar({ offsetMs }: CalendarProps) {
-  const [reference, setReference] = useState(() => syncedNow(offsetMs))
+export function Calendar() {
+  const [reference, setReference] = useState(() => new Date())
 
   useEffect(() => {
-    const id = window.setInterval(() => setReference(syncedNow(offsetMs)), 30_000)
+    const id = window.setInterval(() => setReference(new Date()), 30_000)
     return () => window.clearInterval(id)
-  }, [offsetMs])
+  }, [])
 
-  useEffect(() => {
-    setReference(syncedNow(offsetMs))
-  }, [offsetMs])
-
-  const { label, cells } = useMemo(() => buildSeoulMonthGrid(reference), [reference])
+  const { label, cells } = useMemo(() => buildLocalMonthGrid(reference), [reference])
 
   return (
     <div className="flex w-full flex-col gap-2 text-white/90">
